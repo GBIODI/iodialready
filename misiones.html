@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listado de Misiones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="icon" onclick="window.location='index.html'">🏠</div>
+    <div class="icon" onclick="window.location='misiones.html'">📋</div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Listado de Misiones</h1>
+    <div id="listaMisiones" class="lista"></div>
+
+    <section class="ges-section">
+      <h2>Enviar al GES</h2>
+      <textarea id="campoGES" placeholder="Códigos separados por punto y coma"></textarea>
+      <button id="btnCopiarGES">Copiar al portapapeles</button>
+    </section>
+  </main>
+
+  <aside class="resumen">
+    <h3>Resumen Rápido</h3>
+    <p>Total Puntos: <span id="totalPuntos">0</span></p>
+    <p>Misiones realizadas: <span id="misionesRealizadas">0</span></p>
+    <p>Automisiones realizadas: <span id="autoRealizadas">0</span></p>
+    <p>Automisiones propuestas: <span id="autoPropuestas">0</span></p>
+  </aside>
+</body>
+</html>

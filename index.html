@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Principal | Misiones</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <!-- Barra lateral -->
+  <aside class="sidebar">
+    <div class="icon" onclick="window.location='index.html'">🏠</div>
+    <div class="icon" onclick="window.location='misiones.html'">📋</div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="main-content">
+    <section class="top-section">
+      <h1>Panel de Misiones</h1>
+      <div class="switcher">
+        <button id="btnDashboard" class="active">Dashboard</button>
+        <button id="btnLeaderboard">Leaderboard</button>
+      </div>
+      <div id="iframeContainer" class="iframe-container">
+        <iframe id="dashboardFrame" src="https://lookerstudio.google.com/reporting/f21c45dd-e33c-4c22-8c76-a716ca3703bc" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="add-mission">
+      <h2>Añadir Misión / Automisión</h2>
+      <form id="missionForm">
+        <label for="tipo">Tipo:</label>
+        <select id="tipo">
+          <option value="mision">Misión</option>
+          <option value="automision">Automisión</option>
+        </select>
+
+        <label for="codigo">Código:</label>
+        <input id="codigo" type="text" placeholder="AAMMDD_HHHH [+PP]" required>
+
+        <label for="software">Software:</label>
+        <input id="software" type="text" placeholder="Software usado">
+
+        <label for="semana">Semana:</label>
+        <select id="semana">
+          <option value="">Seleccionar semana</option>
+          <script>
+            for (let i=1;i<=15;i++)document.write(`<option value="${i}">Semana ${i}</option>`);
+          </script>
+        </select>
+
+        <button type="submit">Añadir</button>
+      </form>
+      <p id="alertaCodigo" class="alerta"></p>
+    </section>
+  </main>
+
+  <!-- Resumen rápido fijo -->
+  <aside class="resumen">
+    <h3>Resumen Rápido</h3>
+    <p>Total Puntos: <span id="totalPuntos">0</span></p>
+    <p>Misiones realizadas: <span id="misionesRealizadas">0</span></p>
+    <p>Automisiones realizadas: <span id="autoRealizadas">0</span></p>
+    <p>Automisiones propuestas: <span id="autoPropuestas">0</span></p>
+  </aside>
+</body>
+</html>
